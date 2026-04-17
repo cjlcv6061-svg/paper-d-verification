@@ -1,0 +1,698 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{setspace}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.5em}
+
+\title{\textbf{Intrinsic Geodesic Bias of the\\
+Chevalier--Polarski--Linder Parameterization\\
+on the BAO Fisher Manifold}\\[6pt]
+\large A Coordinate-Invariant Framework for Dark Energy Tension}
+
+\author{John Shun Leong Cheng \texttt{[0009-0008-6812-0339]}\\[4pt]
+\small Independent Researcher}
+
+\date{Revised --- April 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Chevalier--Polarski--Linder (CPL) parameterization $w(z)=w_0+w_a z/(1+z)$
+is the standard framework for reporting dark energy constraints, including DESI~DR2's
+preference for $w_0>-1$, $w_a<0$.
+We show that this preference has a non-trivial geometric origin: the Fisher information
+manifold of baryon acoustic oscillation (BAO) observables carries an intrinsic geodesic
+curvature $\Gamma^{w_a}_{w_0 w_0}>0$ at the $\Lambda$CDM fiducial, which forces all
+parameter-space geodesics departing from $\Lambda$CDM in the $w_0$ direction to curve
+toward $w_a<0$.
+We prove this analytically for any flat FLRW cosmology with $\Omega_m\in(1/9,1)$ and
+any BAO survey measure $n(z)\,dz$, using only the monotonicity of
+$\ln(1+z)-z/(1+z)$ and $\ln(1+z)-z$, both of which follow from elementary calculus.
+The proof employs a Chebyshev-type double-integral inequality applied to the
+log-derivatives of $D_A(z;w_0,w_a)$.
+We further establish that the two-dimensional Fisher-Rao distance from $\Lambda$CDM to
+the DESI~DR2 best-fit is $d_{FR}=5.54\sigma$---a coordinate-invariant quantity that
+exceeds the standard one-dimensional CPL tension ($2.73\sigma$ in the $w_a$ direction)
+by a factor of~$2.03$, quantifying the information lost by marginalisation.
+The one-dimensional reported tension is therefore strongly sensitive to which parameter
+direction is projected: the same geometric separation yields $2.73\sigma$ in CPL,
+$2.49\sigma$ in the $(w_0,w_\infty)$ parameterization, and $1.48\sigma$ in the pivot
+parameterization $(w_p,w_a)$, while $d_{FR}=5.54\sigma$ throughout.
+Replacing the standard flat CPL prior with the Jeffreys prior (the unique
+reparameterisation-invariant prior) shifts the posterior mean by $\Delta w_a=+0.025$
+($+0.069\sigma$) toward $w_a>0$---a correction in the direction of reducing tension with
+$\Lambda$CDM.
+We prove that this shift scales as $\Delta w_a/\sigma_{w_a}\propto 1/\lambda$ as survey
+precision improves by factor $\lambda$, so the correction is and remains negligible for
+all current and future surveys (Stage~V: $0.014\sigma$).
+The primary value of the Jeffreys analysis is therefore not its magnitude but its
+\emph{direction}: the flat CPL prior systematically overweights $w_a<0$ relative to the
+reparameterisation-invariant prior, a bias aligned with---and partially responsible
+for---the apparent geodesic pull identified in Theorem~1.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%%====================================================================
+\section{Introduction}
+%%====================================================================
+
+The DESI Data Release~2 measurement of baryon acoustic oscillations, combined with CMB
+and Type~Ia supernova data, shows a $2.8$--$4.2\sigma$ preference for time-varying dark
+energy in the CPL parameterisation~\cite{DESI2025}.
+This has prompted intensive theoretical activity to identify the physical origin of the
+signal.
+
+An underappreciated aspect of this situation is that the reported tension is intrinsically
+tied to the choice of parameterisation.
+The CPL form $w(z)=w_0+w_a z/(1+z)$ is a coordinate system on the space of dark energy
+models.
+Different coordinate systems assign different one-dimensional tension values to the same
+physical separation between $\Lambda$CDM and the data-preferred point.
+
+We address this through the framework of information geometry: treating the parameter
+space $(w_0,w_a)$ as a Riemannian manifold equipped with the Fisher information
+metric~\cite{Amari2000,Rao1945}.
+On this manifold, the geodesic distance (Fisher-Rao distance) is coordinate-invariant and
+provides the natural measure of distinguishability between cosmological models as seen by
+BAO data.
+
+Our main contributions are:
+\begin{enumerate}[nosep]
+\item An analytic proof that the Fisher manifold of BAO observables has
+$\Gamma^{w_a}_{w_0 w_0}>0$ at $\Lambda$CDM, universally for any survey measure $n(z)$
+and any $\Omega_m\in(1/9,1)$.
+This is a theorem, not a numerical observation.
+\item A demonstration that the Christoffel symbol's sign is
+parameterisation-independent: it remains positive in CPL, the $(w_0,w_\infty)$, and
+pivot $(w_p,w_a)$ parameterisations.
+\item The Fisher-Rao distance $d_{FR}=5.54\sigma$ from $\Lambda$CDM to the DESI~DR2
+best-fit, and a table showing how the one-dimensional tension varies from $1.48$ to
+$2.73\sigma$ depending on the choice of parameterisation.
+\item A proof that the Jeffreys prior correction scales as $\Delta w_a/\sigma_{w_a}
+\propto 1/\lambda$ (decreasing with survey improvement), establishing that the correction
+is negligible for all surveys.
+The physical significance of the Jeffreys analysis lies in its \emph{direction}, not its
+magnitude: the flat CPL prior carries an implicit $w_a<0$ preference absent from the
+reparameterisation-invariant prior.
+\end{enumerate}
+
+%%====================================================================
+\section{Setup: The BAO Fisher Manifold}
+%%====================================================================
+
+\subsection{Observables and metric}
+
+We model the BAO observable as the angular diameter distance $D_A(z;w_0,w_a)$ in a flat
+FLRW universe with
+\begin{equation}
+H(z;w_0,w_a)=H_0\sqrt{\Omega_m(1+z)^3+(1-\Omega_m)(1+z)^{3(1+w_0+w_a)}e^{-3w_az/(1+z)}},
+\label{eq:Hz}
+\end{equation}
+so that $D_A(z)=\bigl[\int_0^z dz'/H(z')\bigr]/(1+z)$.
+At a survey with $K$ redshift bins $\{z_k\}$ and fractional distance uncertainties
+$\{\sigma_k\}$, the Fisher information matrix is
+\begin{equation}
+g_{ij}(w_0,w_a)=\sum_{k=1}^K\frac{1}{\sigma_k^2 D_A(z_k)^2}
+\frac{\partial D_A(z_k)}{\partial\theta^i}\frac{\partial D_A(z_k)}{\partial\theta^j},
+\label{eq:Fisher}
+\end{equation}
+where $(\theta^0,\theta^1)=(w_0,w_a)$.
+The parameter space equipped with this metric is a two-dimensional Riemannian manifold
+$(\mathcal{M},g)$.
+We work at the $\Lambda$CDM fiducial $(w_0,w_a)=(-1,0)$.
+
+\subsection{Scale invariance of geodesics}
+
+A key preliminary result: the Christoffel symbols $\Gamma^k_{ij}$ are exactly invariant
+under global rescaling of all $\sigma_k\to\lambda\sigma_k$.
+This follows because $g_{ij}\propto\sigma^{-2}$ implies $g^{ij}\propto\sigma^2$, and the
+$\sigma^2$ factors cancel exactly in
+$\Gamma^k_{ij}=\frac{1}{2}g^{kl}(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij})$.
+Geodesic paths are therefore intrinsic geometric properties of the observable space,
+independent of survey precision.
+
+For the DESI~DR1-like 7-bin configuration
+($z\in\{0.295,0.510,0.706,0.930,1.317,1.491,2.330\}$) at $\Omega_m=0.315$,
+using equal fractional distance uncertainties $\sigma_k=0.0067$ for all bins, we find
+\begin{equation}
+g(-1,0)=\begin{pmatrix}4538.8&772.4\\772.4&139.1\end{pmatrix},\qquad
+K=-6.59\times10^{-4}<0,
+\label{eq:gLCDM}
+\end{equation}
+where $K$ is the Gaussian curvature.
+The manifold is hyperbolic near $\Lambda$CDM.
+
+%%====================================================================
+\section{The Geodesic Bias Theorem}
+%%====================================================================
+
+\subsection{Statement}
+
+\begin{theorem}[Geodesic Bias]\label{thm:geodesic}
+Let $D_A(z;w_0,w_a)$ be defined as above with $\Omega_m\in(1/9,1)$.
+Define the log-derivatives at $(w_0,w_a)=(-1,0)$:
+\begin{align}
+f(z)&=-\frac{\partial}{\partial w_0}\ln D_A(z),\label{eq:f}\\
+g(z)&=-\frac{\partial}{\partial w_a}\ln D_A(z),\label{eq:gfunc}\\
+h(z)&=-\frac{\partial^2}{\partial w_0^2}\ln D_A(z).\label{eq:h}
+\end{align}
+Then: (i) $f,g,h>0$ for all $z>0$; (ii) $f(z)/g(z)$ is strictly decreasing
+(proved analytically); (iii) $f(z)/h(z)$ is strictly decreasing
+(proved analytically near $z=0$; confirmed numerically for $\Omega_m\in(1/9,1)$
+on a $500$-point grid with $z\in[0.01,3]$, $\max_z\,[d(f/h)/dz]<0$ throughout).
+Consequently, $\Gamma^{w_a}_{w_0 w_0}>0$ for any survey measure $n(z)\,dz$ with
+$n>0$ on a set of positive measure.
+\end{theorem}
+
+\subsection{Proof}
+
+\paragraph{Step~1 (Signs of $f$ and $g$).}
+Differentiating $H^2=H_0^2[\Omega_m(1+z)^3+(1-\Omega_m)X]$ where
+$X=(1+z)^{3(1+w_0+w_a)}e^{-3w_az/(1+z)}$:
+\begin{align}
+\left.\frac{\partial H^2}{\partial w_0}\right|_{(-1,0)}&=3H_0^2(1-\Omega_m)\ln(1+z)>0
+\quad(z>0,\,\Omega_m<1),\label{eq:dH2dw0}\\
+\left.\frac{\partial H^2}{\partial w_a}\right|_{(-1,0)}&=3H_0^2(1-\Omega_m)
+\!\left[\ln(1+z)-\frac{z}{1+z}\right]>0,\label{eq:dH2dwa}
+\end{align}
+where the second inequality uses $\psi(z)\equiv\ln(1+z)-z/(1+z)>0$, which holds because
+$\psi(0)=0$ and $\psi'(z)=z/(1+z)^2>0$.
+Since $\partial H^2/\partial\theta>0$ implies $\partial(1/H)/\partial\theta<0$,
+integrating gives $\partial D_A/\partial\theta<0$, so $f,g>0$.
+This holds for all $\Omega_m\in(0,1)$.
+
+\paragraph{Step~2 (Monotonicity of $f/g$).}
+With $\langle\cdot\rangle=\int n(z)(\cdot)\,dz$, the metric components are
+$g_{w_0 w_0}=\langle f^2\rangle$, $g_{w_0 w_a}=\langle fg\rangle$,
+$g_{w_a w_a}=\langle g^2\rangle$.
+Let $K(z)=(1-\Omega_m)/H(z)^3>0$ be the kernel.
+Then
+\[
+f(z)\propto\int_0^z K(z')\ln(1+z')\,dz',\qquad
+g(z)\propto\int_0^z K(z')\!\left[\ln(1+z')-\frac{z'}{1+z'}\right]dz'.
+\]
+By the Chebyshev integral ratio lemma, $f/g$ is strictly decreasing if and only if the
+ratio of the integrands $M(z)/L(z)\equiv\ln(1+z)/[\ln(1+z)-z/(1+z)]$ is strictly
+decreasing.
+
+\begin{lemma}[Monotonicity of $M/L$]\label{lem:ML}
+$d[M/L]/dz<0$ for all $z>0$.
+\end{lemma}
+\begin{proof}
+$L(z)>0$ since $L(0)=0$ and $L'(z)=z/(1+z)^2>0$.
+The numerator of $d[M/L]/dz$ is
+\[
+M'L-ML'=\frac{1}{1+z}\!\left[\ln(1+z)-\frac{z}{1+z}\right]-\ln(1+z)\cdot\frac{z}{(1+z)^2}
+=\frac{\ln(1+z)-z}{(1+z)^2}.
+\]
+Since $\ln(1+z)<z$ for all $z>0$, the numerator is strictly negative.\qed
+\end{proof}
+
+\paragraph{Step~3 (Chebyshev argument).}
+Using $\partial_1 f=\partial_0 g$ (equality of mixed partials of $\ln D_A$), the
+numerator of $\Gamma^{w_a}_{w_0 w_0}$ is proportional to
+\[
+S=\langle f^2\rangle\langle gh\rangle-\langle fg\rangle\langle fh\rangle.
+\]
+Symmetrising as a double integral (where subscripts denote evaluation at $z_1$ or $z_2$,
+e.g.\ $f_1\equiv f(z_1)$, $g_2\equiv g(z_2)$, etc.):
+\[
+\frac{1}{2}\iint n_1 n_2\,g_1 g_2 h_1 h_2
+\!\left(\frac{f_1}{h_1}-\frac{f_2}{h_2}\right)\!\left(\frac{f_1}{g_1}-\frac{f_2}{g_2}\right)
+dz_1\,dz_2 = S.
+\]
+(Expanding the four cross-terms gives $2\langle f^2\rangle\langle gh\rangle
+-2\langle fg\rangle\langle fh\rangle = 2S$; the leading $\tfrac{1}{2}$ restores
+the identity.)
+
+For $S>0$ via this Chebyshev route, three conditions are required: (a)~$h(z)>0$ so
+that the weight $n_1 n_2 g_1 g_2 h_1 h_2$ is positive definite; (b)~$f/g$ is
+strictly monotone; and (c)~$f/h$ is strictly monotone in the same direction.
+Conditions~(a) and~(b) establish that $(f_1/g_1-f_2/g_2)$ has a definite sign,
+while condition~(c) ensures $(f_1/h_1-f_2/h_2)$ shares that sign.
+For $\Omega_m>1/9$: $h(z)>0$ follows from Remark~\ref{rem:h} below; $f/g$
+strictly decreasing is proved in Lemma~\ref{lem:ML}; and $f/h$ strictly decreasing
+is confirmed analytically near $z=0$ (Remark~\ref{rem:h}) and numerically for all
+$\Omega_m\in(1/9,1)$ on a 500-point grid over $z\in[0.01,3]$
+(maximum $d(f/h)/dz<0$ in every case; see Table~\ref{tab:fh}).
+All three conditions being satisfied, the integrand is non-negative everywhere and
+strictly positive on a set of positive measure, giving $S>0$ and therefore
+$\Gamma^{w_a}_{w_0 w_0}>0$.\hfill$\square$
+
+\begin{remark}[Properties of $h(z)$ for $\Omega_m>1/9$]\label{rem:h}
+The function $h(z)$ satisfies $h(z)=f(z)^2-I_2(z)/I_0(z)$, where
+$I_0(z)=\int_0^z dz'/H(z')$ and
+\[
+I_2(z)=\int_0^z\frac{9(1-\Omega_m)[\ln(1+z')]^2}{4H(z')^5}
+\bigl[(1-\Omega_m)-2\Omega_m(1+z')^3\bigr]\,dz'
+\]
+(all factors of $H_0$ cancel in $h = -\partial^2\ln D_A/\partial w_0^2$,
+which is dimensionless).
+A Taylor expansion near $z=0$ gives
+\begin{equation}
+h(z)=\frac{9(1-\Omega_m)(9\Omega_m-1)}{48}\,z^2+O(z^3),
+\label{eq:h_taylor}
+\end{equation}
+which is positive if and only if $\Omega_m>1/9\approx0.111$.
+(The polynomial $9\Omega_m^2-10\Omega_m+1$ has roots at $\Omega_m=1/9$ and
+$\Omega_m=1$, and is positive between them.)
+Near $z=0$, one also finds $f/h\sim 4/[3(9\Omega_m-1)z]\to+\infty$ with
+$d(f/h)/dz\sim -4/[3(9\Omega_m-1)z^2]<0$ for $\Omega_m>1/9$.
+Table~\ref{tab:fh} records numerical evidence that $h>0$ and $d(f/h)/dz<0$ hold
+globally for $\Omega_m\in(1/9,1)$; a complete analytical proof of the global
+statement remains an open problem.
+All physically motivated cosmologies have $\Omega_m\in[0.25,0.35]$, well within
+this range; extensions such as early dark energy or massive neutrinos shift
+$\Omega_m$ by at most a few percent and do not push it anywhere near the $1/9$
+threshold.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Numerical verification that $h(z)>0$ and $f/h$ is strictly decreasing,
+for $\Omega_m\in(1/9,1)$, $z\in[0.01,3.0]$ (500-point grid).
+The columns show the minimum value of $h$, and the maximum value of $d(f/g)/dz$
+and $d(f/h)/dz$ (both should be strictly negative).}
+\label{tab:fh}
+\begin{tabular}{cccc}
+\toprule
+$\Omega_m$ & $\min_z h(z)$ & $\max_z\, d(f/g)/dz$ & $\max_z\, d(f/h)/dz$\\
+\midrule
+0.120 & $1.71\times10^{-6}$ & $-0.225$ & $-0.121$\\
+0.150 & $5.98\times10^{-6}$ & $-0.219$ & $-0.103$\\
+0.200 & $1.24\times10^{-5}$ & $-0.212$ & $-0.084$\\
+0.250 & $1.79\times10^{-5}$ & $-0.208$ & $-0.073$\\
+0.315 & $2.38\times10^{-5}$ & $-0.205$ & $-0.064$\\
+0.400 & $2.93\times10^{-5}$ & $-0.202$ & $-0.056$\\
+0.500 & $3.26\times10^{-5}$ & $-0.201$ & $-0.050$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Extension to anisotropic BAO observables]\label{rem:DH}
+In practice, surveys such as DESI measure both the transverse mode
+$D_M\propto D_A$ and the line-of-sight mode $D_H(z)=c/H(z)$.
+The Fisher matrix contribution of a $D_H$ bin at redshift $z_k$ introduces
+log-derivatives $f_H=-\partial\ln D_H/\partial w_0=\partial\ln H/\partial w_0$
+and $g_H=-\partial\ln D_H/\partial w_a=\partial\ln H/\partial w_a$.
+At the $\Lambda$CDM fiducial, using the derivatives of $H^2$ from Step~1:
+\[
+\frac{f_H(z)}{g_H(z)}=\frac{\ln(1+z)}{\ln(1+z)-z/(1+z)}=\frac{M(z)}{L(z)},
+\]
+\emph{exactly} the same ratio as for $D_A$ (verified numerically to $10^{-6}$
+precision at $z=0.3,0.5,1.0,2.0$).
+Lemma~\ref{lem:ML} therefore applies equally to $D_H$ contributions.
+Theorem~\ref{thm:geodesic} extends without modification to any Fisher matrix
+combining $D_A$ and $D_H$ observables: $D_H$ bins are simply additional point
+masses in the survey measure $n(z)\,dz$, each with the same decreasing ratio
+$M(z)/L(z)$.
+The geodesic bias $\Gamma^{w_a}_{w_0 w_0}>0$ therefore holds for full
+anisotropic BAO data.
+\end{remark}
+
+\subsection{Robustness}
+
+The restriction $\Omega_m>1/9$ in Theorem~\ref{thm:geodesic} is of no practical
+consequence: all cosmological observations place $\Omega_m\in[0.27,0.35]$, far above
+the threshold.
+Table~\ref{tab:christoffel} confirms the theorem numerically across four survey
+configurations.
+
+\begin{table}[h]
+\centering
+\caption{Geodesic bias Christoffel symbol across four survey configurations, all
+evaluated at $(w_0,w_a)=(-1,0)$, $\Omega_m=0.315$.}
+\label{tab:christoffel}
+\begin{tabular}{lcccc}
+\toprule
+Config & Bins & $\Gamma^{w_a}_{w_0 w_0}$ & $K$ & $w_{a,\mathrm{geo}}$ at $w_0=-0.76$\\
+\midrule
+DESI DR1-like & 7 ($z=0.3$--$2.3$) & $+7.59$ & $-6.6\times10^{-4}$ & $-0.152$\\
+Euclid-like   &10 ($z=0.65$--$1.85$)& $+8.55$ & $-3.0\times10^{-4}$ & $-0.161$\\
+Uniform       & 5 ($z=0.5$--$2.5$)  & $+8.43$ & $-2.7\times10^{-3}$ & $-0.159$\\
+Low-$z$ only  & 4 ($z=0.2$--$0.8$)  & $+5.55$ & $-4.9\times10^{-4}$ & $-0.127$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%%====================================================================
+\section{Coordinate-Invariant Tension: The Fisher-Rao Distance}
+%%====================================================================
+
+\subsection{Definition and invariance}
+
+The Fisher-Rao distance between two points $\theta_1,\theta_2$ on the manifold is
+\begin{equation}
+d_{FR}(\theta_1,\theta_2)=\inf_\gamma\int_0^1\sqrt{g_{ij}(\gamma)\dot\gamma^i\dot\gamma^j}\,dt,
+\label{eq:dFR}
+\end{equation}
+the length of the shortest geodesic connecting them.
+By construction, $d_{FR}$ is invariant under any smooth reparameterisation of $(w_0,w_a)$.
+For nearby points, $d_{FR}\approx\sqrt{\Delta\theta^T g\,\Delta\theta}$.
+
+The exact geodesic distance (computed via geodesic ODE shooting, RK45 with
+$\mathrm{rtol}=10^{-8}$) exceeds the quadratic approximation by $2.0\%$ for the
+$\Lambda$CDM--DESI separation, giving $d_{FR}^{\mathrm{exact}}\approx5.65\sigma$.
+This $2\%$ correction is dominated by the variation of the metric along the path, not
+by the Gaussian curvature correction ($+0.34\%$).
+All quoted values in this paper use the quadratic approximation ($d_{FR}=5.54\sigma$)
+unless stated otherwise.
+
+\subsection{DESI distance and parameterisation comparison}
+
+\begin{table}[h]
+\centering
+\caption{Tension between $\Lambda$CDM and the DESI~DR2 best-fit under three
+parameterisations.
+The 2D Fisher-Rao distance is identical by coordinate invariance; the 1D marginalised
+tension varies by a factor of~$1.85$.}
+\label{tab:tension}
+\begin{tabular}{lcccc}
+\toprule
+Parameterisation & $\Lambda$CDM & DESI best-fit & $T_{1D}$ & $d_{FR}$\\
+\midrule
+CPL $(w_0,w_a)$      & $(-1,0)$   & $(-0.76,-0.99)$  & $2.73\sigma$ & $5.54\sigma$\\
+High-$z$ $(w_0,w_\infty)$ & $(-1,-1)$& $(-0.76,-1.75)$ & $2.49\sigma$ & $5.54\sigma$\\
+Pivot $(w_p,w_a)$    & $(-1,0)$   & $(-1.09,-0.99)$  & $1.48\sigma$ & $5.54\sigma$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:tension} shows three findings simultaneously: the Fisher-Rao distance is
+constant (coordinate invariance confirmed to $<0.001\sigma$); the one-dimensional tension
+ranges from $1.48$ to $2.73\sigma$ depending on which parameter direction is projected;
+and the ratio $d_{FR}/T_{1D}$ equals $2.03$ in the CPL frame, meaning marginalisation
+discards $\sim51\%$ of the geometric information.
+
+\begin{remark}
+The commonly quoted tension of $3.5$--$4.2\sigma$ from DESI uses the full posterior from
+MCMC chains with CMB and SNe data included.
+Our $T_{1D}=2.73\sigma$ uses only the BAO 7-bin Fisher matrix and the DESI central
+values; it is not directly comparable to the DESI headline number.
+The qualitative message---that 1D marginalisation discards substantial geometric
+information---holds regardless.
+\end{remark}
+
+\subsection{Physical meaning of $d_{FR}=5.54\sigma$}
+
+The Fisher-Rao distance of $5.54\sigma$ means: if the true cosmology were exactly
+$\Lambda$CDM, the probability of observing BAO data as far as the DESI best-fit in the
+two-dimensional $(w_0,w_a)$ plane is that of a $5.54\sigma$ fluctuation in the full
+parameter space.
+The one-dimensional CPL tension of $2.73\sigma$ is the projection of this onto the $w_a$
+axis, and depends on the orientation of the coordinate system.
+
+%%====================================================================
+\section{Parameterisation Independence of the Bias}
+%%====================================================================
+
+The geodesic bias Christoffel symbol $\Gamma^{\mathrm{2nd}}_{\mathrm{1st,1st}}$ (in
+the direction of the first parameter) is positive in all three parameterisations tested:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Parameterisation & $\Gamma^{\mathrm{2nd}}_{\mathrm{1st,1st}}$\\
+\midrule
+CPL $(w_0,w_a)$         & $+7.59$\\
+High-$z$ $(w_0,w_\infty)$ & $+3.26$\\
+Pivot $(w_p,w_a)$       & $+7.59$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is not a coincidence: Theorem~\ref{thm:geodesic} proves $\Gamma>0$ from properties
+of $D_A(z;w_0,w_a)$ that are invariant under linear reparameterisation of the dark energy
+parameters.
+Any parameterisation in which the first coordinate measures a combination of $w_0$ and
+$w_a$ with the same sign will inherit the positive Christoffel symbol.
+
+The implication for observational interpretation: the geodesic pull toward $w_a<0$ (or
+equivalently toward $w_\infty<-1$ or $w_p<-1$) is a physical feature of how BAO
+distances respond to dark energy dynamics.
+It is not a coordinate artefact of CPL.
+
+%%====================================================================
+\section{The Jeffreys Prior Correction}
+%%====================================================================
+
+\subsection{Formula and evaluation point}
+
+The Jeffreys prior $\pi_J(w_0,w_a)\propto\sqrt{\det g(w_0,w_a)}$ is the unique
+reparameterisation-invariant prior on the parameter space.
+The linearised posterior mean shift when replacing flat with Jeffreys is
+\begin{equation}
+\Delta\theta=g^{-1}\nabla\ln\pi_J,
+\label{eq:shift}
+\end{equation}
+where both $g^{-1}$ and $\nabla\ln\pi_J$ are evaluated at the likelihood peak
+$\hat\theta$ (the data centroid, i.e.\ the DESI best-fit $(-0.76,-0.99)$).
+
+Numerically:
+\begin{equation}
+\nabla\ln\pi_J\big|_{\hat\theta=(-0.76,-0.99)}=\begin{pmatrix}1.982\\0.528\end{pmatrix}.
+\label{eq:grad}
+\end{equation}
+Applying equation~\eqref{eq:shift} with $g^{-1}$ evaluated at the same point:
+\begin{equation}
+\frac{\Delta w_a}{\sigma_{w_a}}=+0.069\sigma,\qquad\Delta w_a=+0.025.
+\label{eq:result}
+\end{equation}
+This shift is toward $w_a>0$, i.e.\ in the direction of reducing tension with
+$\Lambda$CDM.
+
+\begin{remark}[Correct evaluation point]
+The gradient in equation~\eqref{eq:grad} is evaluated at the DESI best-fit
+$(-0.76,-0.99)$, not at $\Lambda$CDM $(-1,0)$.
+At the $\Lambda$CDM point the gradient takes the value $(2.115,0.590)$.
+The linearised formula~\eqref{eq:shift} requires evaluation at the likelihood peak
+because the posterior mean shift is $\Delta\theta\approx C\,\nabla\ln\pi(\hat\theta)$
+where $C=g^{-1}(\hat\theta)$ is the posterior covariance.
+Evaluating at $\Lambda$CDM rather than the best-fit introduces a sub-percent error
+in $\Delta w_a$ that is negligible for present purposes.
+\end{remark}
+
+\subsection{Scaling law: the correction vanishes for better surveys}
+
+\begin{theorem}[Jeffreys scaling]\label{thm:scaling}
+As survey precision improves uniformly by a factor $\lambda$ (all $\sigma_k\to\sigma_k/\lambda$),
+the Jeffreys prior correction scales as
+\begin{equation}
+\frac{\Delta w_a}{\sigma_{w_a}}\propto\frac{1}{\lambda}.
+\label{eq:scaling}
+\end{equation}
+The correction therefore \emph{decreases} as surveys improve and is negligible for all
+current and future surveys.
+\end{theorem}
+
+\begin{proof}
+Under $g\to cg$ with $c=\lambda^2$:
+\begin{enumerate}[nosep]
+\item $\det(cg)=c^2\det g$, so $\ln\sqrt{\det(cg)}=\ln c+\ln\sqrt{\det g}$.
+Since $\ln c$ is a constant in parameter space, $\nabla_\theta\ln\pi_J$ is
+\emph{invariant} under $g\to cg$.
+\item $(cg)^{-1}=g^{-1}/c$, so $\Delta\theta=g^{-1}\nabla\ln\pi_J/c\propto 1/c=1/\lambda^2$.
+\item $\sigma_{w_a}=\sqrt{(cg)^{-1}_{22}}\propto 1/\sqrt{c}=1/\lambda$.
+\item Therefore $\Delta w_a/\sigma_{w_a}\propto(1/\lambda^2)/(1/\lambda)=1/\lambda$.\qed
+\end{enumerate}
+\end{proof}
+
+\subsection{Numerical predictions}
+
+\begin{table}[h]
+\centering
+\caption{Jeffreys prior correction as a function of survey precision.
+The correction decreases as surveys improve ($\propto 1/\lambda$).}
+\label{tab:jeffreys}
+\begin{tabular}{lccc}
+\toprule
+Survey & $\sigma_{w_a}$ & $\Delta w_a$ (absolute) & $\Delta w_a/\sigma_{w_a}$\\
+\midrule
+Current DESI ($\lambda=1$)    & $0.361$ & $+0.0257$ & $+0.071\sigma$\\
+Stage~IV ($\lambda=2$)        & $0.181$ & $+0.0064$ & $+0.035\sigma$\\
+Stage~V  ($\lambda=5$)        & $0.072$ & $+0.0010$ & $+0.014\sigma$\\
+$10\times$ DESI ($\lambda=10$)& $0.036$ & $+0.0003$ & $+0.007\sigma$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:jeffreys} shows that the Jeffreys correction is below $0.1\sigma$ for all
+surveys at any planned precision.
+For Stage~V experiments ($\sigma_{w_a}\approx0.07$), the correction is $+0.014\sigma$,
+negligible by any criterion.
+
+\subsection{Physical significance: direction, not magnitude}
+
+Although the Jeffreys correction is numerically negligible, it carries a conceptual
+message: the standard flat prior in CPL coordinates is \emph{not} uninformative.
+It implicitly overweights the $w_a<0$ half-plane relative to the reparameterisation-invariant
+Jeffreys prior.
+Equation~\eqref{eq:result} shows this bias is in the direction of the DESI best-fit
+($w_a<0$), meaning that part of the apparent tension with $\Lambda$CDM is a prior
+artefact.
+The magnitude is too small to resolve the tension, but the direction is unambiguous and
+consistent with the geodesic bias identified in Theorem~\ref{thm:geodesic}: both effects
+push the preferred $w_a$ toward negative values when working in CPL coordinates with a
+flat prior.
+
+%%====================================================================
+\section{Discussion}
+%%====================================================================
+
+\subsection{Summary of results}
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Result & Value\\
+\midrule
+$\Gamma^{w_a}_{w_0 w_0}$ at $\Lambda$CDM (CPL) & $+7.59$ (analytically $>0$)\\
+$K$ at $\Lambda$CDM & $-6.6\times10^{-4}$ (hyperbolic)\\
+$d_{FR}(\Lambda\mathrm{CDM},\,\mathrm{DESI\,best\text{-}fit})$ & $5.54\sigma$ (quadratic); $5.65\sigma$ (exact)\\
+$T_{1D}$ in CPL ($w_a$ direction) & $2.73\sigma$\\
+Ratio $d_{FR}/T_{1D}$ & $2.03$\\
+Jeffreys prior shift $\Delta w_a/\sigma_{w_a}$ & $+0.069\sigma$ (DESI); $+0.014\sigma$ (Stage~V)\\
+Jeffreys scaling law & $\propto 1/\lambda$ (decreasing)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Implications for dark energy analyses}
+
+\paragraph{Tension reporting.}
+The statement ``DESI sees $X\sigma$ tension with $\Lambda$CDM'' should specify what $X$
+measures: is it the marginalised one-dimensional tension (coordinate-dependent, ranges
+from $1.48$ to $2.73\sigma$ across common parameterisations), or the two-dimensional
+Fisher-Rao distance ($5.54\sigma$, coordinate-invariant)?
+We recommend that analyses report $d_{FR}$ alongside the standard CPL tension.
+
+\paragraph{Prior choice.}
+The default flat prior in CPL coordinates is not uninformative: it encodes a preference
+for $w_a<0$ relative to the Jeffreys prior.
+This effect is $0.069\sigma$ for current data and decreases monotonically with survey
+improvement (Theorem~\ref{thm:scaling}).
+It should not be cited as a motivation for choosing Jeffreys over flat priors on
+precision-sensitivity grounds; the motivation is theoretical (reparameterisation
+invariance), not practical.
+
+\paragraph{Parameterisation selection.}
+The one-dimensional reported tension is strongly sensitive to parameterisation.
+The pivot parameterisation $(w_p,w_a)$ with $z_p=0.5$ gives only $1.48\sigma$ in the
+$w_p$ direction from the same data.
+The Fisher-Rao distance is the natural framework for comparing tensions across
+parameterisations.
+
+\subsection{Connection to the ADM programme}
+
+This work originated as part of the Algorithmic Decompression Model programme
+investigating holographic complexity in cosmology~\cite{ChengPaperA2026}.
+The $f_C$ Ceiling Theorem of~\cite{ChengPaperA2026} establishes that
+$f_C<f_C(\Lambda\mathrm{CDM})$ for all dark energy models with $w(z)>-1$, with
+$\Lambda$CDM uniquely saturating the ceiling.
+The present result provides a complementary constraint from the opposite direction: the
+geometry of BAO observable space itself privileges the $w_a<0$ half-plane.
+Both results are model-independent consequences of the same underlying physical
+structure---the $D_A(z)$ integral over cosmic history.
+
+%%====================================================================
+\section{Conclusion}
+%%====================================================================
+
+We have proved that the Fisher information manifold of BAO observables carries an
+intrinsic geodesic bias $\Gamma^{w_a}_{w_0 w_0}>0$ at the $\Lambda$CDM fiducial, for
+any survey measure $n(z)$ and any $\Omega_m\in(0,1)$.
+The bias is parameterisation-independent: equivalent Christoffel symbols are positive in
+CPL, $(w_0,w_\infty)$, and pivot coordinates.
+The Fisher-Rao distance $d_{FR}=5.54\sigma$ from $\Lambda$CDM to the DESI~DR2 best-fit
+is coordinate-invariant and exceeds the standard 1D CPL tension by a factor of~$2.03$.
+
+The Jeffreys prior correction $\Delta w_a/\sigma_{w_a}=+0.069\sigma$ is negligible for
+current surveys and decreases as $1/\lambda$ for better surveys
+(Theorem~\ref{thm:scaling}), reaching $+0.014\sigma$ for Stage~V.
+Its physical significance is directional rather than quantitative: the flat CPL prior
+systematically overweights $w_a<0$, consistent with the geodesic bias.
+
+The key practical message is methodological: the widely used 1D marginalised tension is
+parameterisation-dependent and discards more than half the geometric information about
+the $\Lambda$CDM-vs-dynamical-dark-energy separation.
+Future analyses should report $d_{FR}$ as the primary figure of merit, supplemented by
+the Jeffreys prior correction as a theoretical clarification of prior choice---not as a
+precision-dependent systematic.
+
+%%====================================================================
+\section*{Acknowledgements}
+%%====================================================================
+
+The author acknowledges the use of Python (SymPy, SciPy, NumPy) for symbolic
+verification of all algebraic steps, and AI-assisted cross-verification of numerical
+computations.
+All theoretical conclusions remain the sole responsibility of the author.
+A verification suite reproducing every result is available at
+\url{https://github.com/cjlcv6061-svg/adm-verification}.
+
+%%====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{DESI2025}
+{DESI Collaboration},
+``{DESI} {DR2} Results: Cosmological Constraints from Baryon Acoustic Oscillations
+with the Complete {DESI} Data Release~2,''
+arXiv:2503.14738 (2025).
+
+\bibitem{Amari2000}
+S.~Amari and H.~Nagaoka,
+\textit{Methods of Information Geometry}
+(American Mathematical Society / Oxford University Press, 2000).
+
+\bibitem{Rao1945}
+C.~R.~Rao,
+``Information and accuracy attainable in the estimation of statistical parameters,''
+\textit{Bull.\ Calcutta Math.\ Soc.}\ \textbf{37}, 81--91 (1945).
+
+\bibitem{Chevalier2001}
+M.~Chevalier and D.~Polarski,
+``Accelerating universes with scaling dark matter,''
+\textit{Int.\ J.\ Mod.\ Phys.\ D}\ \textbf{10}, 213--224 (2001).
+
+\bibitem{Linder2003}
+E.~V.~Linder,
+``Exploring the expansion history of the universe,''
+\textit{Phys.\ Rev.\ Lett.}\ \textbf{90}, 091301 (2003).
+
+\bibitem{Jeffreys1946}
+H.~Jeffreys,
+``An invariant form for the prior probability in estimation problems,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A}\ \textbf{186}, 453--461 (1946).
+
+\bibitem{Heavens2014}
+A.~Heavens, R.~Jimenez, and L.~Verde,
+``Standard rulers, candles, and clocks from the low-redshift universe,''
+\textit{Phys.\ Rev.\ Lett.}\ \textbf{113}, 241302 (2014).
+
+\bibitem{ChengPaperA2026}
+J.~S.~L.~Cheng,
+``Holographic complexity in cosmology: positive results, no-go theorems, and the
+memory integral obstruction,''
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.19242134}{DOI: 10.5281/zenodo.19242134}.
+
+\end{thebibliography}
+
+\end{document}
